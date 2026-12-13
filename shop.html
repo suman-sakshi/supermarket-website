@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshMart Online Shop</title>
+    <!-- Load Tailwind CSS -->
+       <link rel="stylesheet" href="/style.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Set default font to Inter */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f7f9;
+        }
+        /* Custom scrollbar for better appearance */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1; /* Slate-300 */
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background-color: #f1f5f9; /* Slate-100 */
+        }
+        /* Custom Keyframes for the pulse animation */
+        @keyframes pulse-success {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        .animate-pulse-success {
+            animation: pulse-success 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+       <section id="header">
+      <a href="index.html"
+        ><img
+          src="img/Gemini_Generated_Image_507py2507py2507p.png"
+          height="100"
+          class="logo"
+          alt=""
+      /></a>
+      <div>
+        <ul id="navbar">
+          <li><a href="index.html">Home</a></li>
+          <li><a class="active" href="shop.html" aria-current="page">Shop</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li>
+            <a href="cart.html" aria-label="Shopping cart">
+              <svg class="nav-cart-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 3h2l2.2 11h11.3L21 7H6" />
+                <circle cx="10" cy="20" r="1" />
+                <circle cx="18" cy="20" r="1" />
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Header & Search Bar -->
+    <header class="sticky top-0 z-20 bg-white shadow-md p-4">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <h1 class="text-3xl font-extrabold text-green-700 tracking-tight">Fresh<span class="text-yellow-500">Mart</span></h1>
+
+            <!-- Search Bar -->
+            <div class="relative w-full md:max-w-md">
+                <input type="search" id="searchInput" placeholder="Search for products, e.g., bananas..."
+                       aria-label="Search products"
+                       autocomplete="off"
+                       class="w-full p-3 pl-10 border border-gray-300 rounded-xl focus:ring-green-500 focus:border-green-500 transition shadow-inner">
+                <svg class="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
+            </div>
+
+            <!-- Mobile Cart Button -->
+            <button id="openCartBtn" class="md:hidden p-2 bg-green-600 text-white rounded-full shadow-lg hover:bg-green-700 transition">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                <span id="mobileCartItemCount" class="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-red-100 transform translate-x-1/2 -translate-y-1/2 bg-red-600 rounded-full">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-7xl mx-auto p-4 flex flex-col md:flex-row gap-6">
+
+        <!-- Product Grid (Main Area) -->
+        <section class="w-full md:w-3/4 flex-grow">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-4">Browse Our Aisle</h2>
+            <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+                <!-- Products will be dynamically inserted here -->
+                <div class="col-span-full text-center py-12 text-gray-500" id="loadingProducts">Loading products...</div>
+            </div>
+            <div class="hidden col-span-full text-center py-12 text-gray-500" id="noResults">No products matched your search.</div>
+        </section>
+
+        <!-- Shopping Cart (Desktop Sidebar) -->
+        <aside id="desktopCart" class="hidden md:block md:w-1/4 sticky top-20">
+            <div class="bg-white p-5 rounded-xl shadow-lg border border-gray-100 flex flex-col h-full">
+                <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
+                    <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                    Your Cart
+                </h3>
+                <div id="cartItems" class="flex-grow custom-scrollbar overflow-y-auto space-y-3 pr-2">
+                    <!-- Cart items will be dynamically inserted here -->
+                    <p id="emptyCartMessage" class="text-sm text-gray-500 text-center py-4">Your cart is empty.</p>
+                </div>
+                
+                <div class="mt-4 pt-4 border-t border-gray-200">
+                    <div class="flex justify-between items-center font-semibold text-lg text-gray-900">
+                        <span>Total:</span>
+                        <span id="cartTotal">$0.00</span>
+                    </div>
+                    <button id="desktopCheckoutBtn" type="button" class="w-full mt-4 p-3 bg-yellow-500 text-gray-800 font-bold rounded-lg hover:bg-yellow-600 transition shadow-md">
+                        Proceed to Checkout
+                    </button>
+                    <p id="desktopCheckoutStatus" class="hidden text-sm text-center text-red-700 mt-2" role="status" aria-live="polite"></p>
+                    <p class="text-xs text-center text-gray-500 mt-2">Cart contents are saved in this browser.</p>
+                </div>
+            </div>
+        </aside>
+
+    </main>
+
+    <!-- Mobile Cart Modal -->
+    <div id="cartModal" class="fixed inset-0 bg-gray-900 bg-opacity-75 z-50 hidden transition-opacity duration-300">
+        <div class="fixed right-0 top-0 h-full w-full max-w-sm bg-white shadow-2xl p-6 flex flex-col transition-transform duration-300 transform translate-x-full" id="cartModalContent">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">Your Shopping Cart</h2>
+                <button id="closeCartBtn" type="button" aria-label="Close cart" class="text-gray-500 hover:text-gray-800">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div id="modalCartItems" class="flex-grow custom-scrollbar overflow-y-auto space-y-3 pr-2">
+                 <!-- Cart items will be dynamically inserted here -->
+            </div>
+            <div class="mt-6 pt-4 border-t border-gray-200">
+                <div class="flex justify-between items-center font-semibold text-xl text-gray-900">
+                    <span>Total:</span>
+                    <span id="modalCartTotal">$0.00</span>
+                </div>
+                <button id="mobileCheckoutBtn" type="button" class="w-full mt-4 p-4 bg-yellow-500 text-gray-800 font-bold rounded-xl hover:bg-yellow-600 transition shadow-lg">
+                    Proceed to Checkout
+                </button>
+                <p id="mobileCheckoutStatus" class="hidden text-sm text-center text-red-700 mt-2" role="status" aria-live="polite"></p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Firebase SDK Imports -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, onSnapshot, setDoc, updateDoc, collection, query, where, addDoc, getDocs, setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Global variables provided by the environment
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+        
+        // --- Firebase Initialization and Auth Setup ---
+        let app;
+        let db;
+        let auth;
+        let userId = null;
+        let cartRef = null;
+
+        const cartState = {
+            items: {}, // {itemId: {id, name, price, quantity}}
+            total: 0.00,
+            count: 0
+        };
+
+        const initialProducts = [
+            { id: 1, name: 'Organic Bananas (bunch)', price: 4.99, category: 'Produce', image: 'https://placehold.co/150x150/007a33/ffffff?text=Banana', unit: 'bunch' },
+            { id: 2, name: 'Whole Milk (1 gal)', price: 3.50, category: 'Dairy', image: 'https://placehold.co/150x150/000080/ffffff?text=Milk', unit: 'gallon' },
+            { id: 3, name: 'Artisan Sourdough Bread', price: 4.25, category: 'Bakery', image: 'https://placehold.co/150x150/d2b48c/000000?text=Bread', unit: 'loaf' },
+            { id: 4, name: 'Chicken Breasts (3 lbs)', price: 12.99, category: 'Meat', image: 'https://placehold.co/150x150/8b0000/ffffff?text=Chicken', unit: 'pack' },
+            { id: 5, name: 'Sparkling Water (12pk)', price: 5.00, category: 'Beverages', image: 'https://placehold.co/150x150/e0ffff/000000?text=Water', unit: 'pack' },
+            { id: 6, name: 'Premium Ground Coffee', price: 9.99, category: 'Pantry', image: 'https://placehold.co/150x150/6f4e37/ffffff?text=Coffee', unit: 'bag' },
+            { id: 7, name: 'Aged Cheddar Block', price: 6.50, category: 'Dairy', image: 'https://placehold.co/150x150/ff9900/ffffff?text=Cheese', unit: 'block' },
+            { id: 8, name: 'Fresh Avocados (ea)', price: 1.50, category: 'Produce', image: 'https://placehold.co/150x150/3cb371/ffffff?text=Avocado', unit: 'each' },
+            { id: 9, name: 'Pasta Spaghetti (box)', price: 1.20, category: 'Pantry', image: 'https://placehold.co/150x150/f0e68c/000000?text=Pasta', unit: 'box' },
+            { id: 10, name: 'Detergent Pods (30 ct)', price: 15.49, category: 'Household', image: 'https://placehold.co/150x150/1e90ff/ffffff?text=Detergent', unit: 'container' },
+        ];
+
+        window.onload = function() {
+            // FIX: Render products immediately so the user doesn't see an empty page while waiting for auth.
+            renderProducts(initialProducts);
+
+            // Search must work independently of Firebase authentication and cart storage.
+            const searchInput = document.getElementById('searchInput');
+            searchInput.addEventListener('input', handleSearch);
+            searchInput.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape') {
+                    searchInput.value = '';
+                    handleSearch();
+                }
+            });
+
+            document.getElementById('openCartBtn').addEventListener('click', () => toggleCartModal(true));
+            document.getElementById('closeCartBtn').addEventListener('click', () => toggleCartModal(false));
+            document.getElementById('cartModal').addEventListener('click', (event) => {
+                if (event.target.id === 'cartModal') {
+                    toggleCartModal(false);
+                }
+            });
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape') {
+                    toggleCartModal(false);
+                }
+            });
+            document.getElementById('desktopCheckoutBtn').addEventListener('click', handleCheckout);
+            document.getElementById('mobileCheckoutBtn').addEventListener('click', handleCheckout);
+
+            try {
+                if (Object.keys(firebaseConfig).length === 0) {
+                     console.error("Firebase config is empty. The application will not be able to connect to Firestore.");
+                     
+                     // Hide loading message and show non-functional message
+                     const loadingEl = document.getElementById('loadingProducts');
+                     if (loadingEl) {
+                         loadingEl.style.display = 'none';
+                     }
+
+                     if (window.RubySupermarketCart) {
+                         cartState.items = Object.fromEntries(
+                             window.RubySupermarketCart.getItems()
+                                 .filter(item => typeof item.id === 'string' && item.id.startsWith('shop-'))
+                                 .map(item => [item.id, item])
+                         );
+                         calculateAndUpdateCartUI();
+                     }
+                     return;
+                }
+                setLogLevel('debug');
+                app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+                
+                // 1. Authenticate User
+                onAuthStateChanged(auth, async (user) => {
+                    if (user) {
+                        userId = user.uid;
+                        console.log("User authenticated:", userId);
+                    } else {
+                        // Sign in anonymously if no token is available
+                        if (initialAuthToken) {
+                             await signInWithCustomToken(auth, initialAuthToken);
+                        } else {
+                            const anonymousUser = await signInAnonymously(auth);
+                            userId = anonymousUser.user.uid;
+                        }
+                    }
+                    if (userId) {
+                         // 2. Set up Firestore Ref and Listener after Auth is complete
+                        cartRef = doc(db, 'artifacts', appId, 'public', 'data', 'supermarket-carts', userId);
+                        setupCartListener();
+                        
+                        // Safely hide loading message now that auth is complete
+                        const loadingEl = document.getElementById('loadingProducts');
+                        if (loadingEl) {
+                            loadingEl.style.display = 'none';
+                        }
+                    }
+                });
+            } catch (error) {
+                console.error("Error during Firebase initialization or authentication:", error);
+                const loadingEl = document.getElementById('loadingProducts');
+                if (loadingEl) {
+                    loadingEl.textContent = 'Error loading application components.';
+                }
+            }
+
+        };
+
+        // Helper function to generate the Add to Cart button HTML
+        function getAddButtonHtml(productId, productName) {
+            return `
+                <button data-id="${productId}" 
+                        class="addToCartBtn p-2 bg-yellow-500 text-gray-900 rounded-full hover:bg-yellow-600 transition shadow-md group"
+                        aria-label="Add ${productName} to cart">
+                    <svg class="w-6 h-6 group-hover:scale-110 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                </button>
+            `;
+        }
+
+        // --- Core Application Logic ---
+
+        function toggleCartModal(show) {
+            const modal = document.getElementById('cartModal');
+            const content = document.getElementById('cartModalContent');
+            
+            if (show) {
+                modal.classList.remove('hidden');
+                setTimeout(() => {
+                    modal.classList.add('opacity-100');
+                    content.classList.remove('translate-x-full');
+                }, 10); // Small delay for transition
+            } else {
+                modal.classList.remove('opacity-100');
+                content.classList.add('translate-x-full');
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                }, 300); // Wait for transition to finish
+            }
+        }
+
+        function handleCheckout() {
+            const localItemCount = window.RubySupermarketCart
+                ? window.RubySupermarketCart.getItems().reduce((count, item) => count + item.quantity, 0)
+                : 0;
+            const itemCount = localItemCount || cartState.count;
+            const message = itemCount === 0
+                ? 'Your cart is empty.'
+                : 'Online checkout is not configured. <a href="contact.html">Contact us to complete your order.</a>';
+
+            ['desktopCheckoutStatus', 'mobileCheckoutStatus'].forEach(id => {
+                const status = document.getElementById(id);
+                status.innerHTML = message;
+                status.classList.remove('hidden');
+            });
+        }
+
+        // --- Product Rendering and Search ---
+
+        function renderProducts(products) {
+            const grid = document.getElementById('productGrid');
+            grid.innerHTML = ''; // Clear existing products
+            
+            if (products.length === 0) {
+                const noResults = document.getElementById('noResults');
+                noResults.classList.remove('hidden');
+                noResults.textContent = `No products matched "${document.getElementById('searchInput').value.trim()}".`;
+                return;
+            }
+            document.getElementById('noResults').classList.add('hidden');
+
+            products.forEach(product => {
+                const productCard = `
+                    <div class="bg-white p-4 rounded-xl shadow-lg hover:shadow-xl transition duration-300 transform hover:-translate-y-0.5 border border-gray-100">
+                        <img src="${product.image}" onerror="this.onerror=null;this.src='https://placehold.co/150x150/e0e0e0/000000?text=Image';" 
+                             alt="${product.name}" class="w-full h-32 object-contain mb-3 rounded-lg bg-gray-50">
+                        <span class="text-xs font-semibold uppercase text-green-600 bg-green-100 px-2 py-1 rounded-full">${product.category}</span>
+                        <h4 class="text-lg font-bold text-gray-900 mt-2 truncate">${product.name}</h4>
+                        <div class="flex items-center justify-between mt-3">
+                            <span class="text-2xl font-extrabold text-green-700">$${product.price.toFixed(2)}</span>
+                            <!-- Unique ID for action container to enable visual feedback -->
+                            <div id="product-action-${product.id}">
+                                ${getAddButtonHtml(product.id, product.name)}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                grid.insertAdjacentHTML('beforeend', productCard);
+            });
+
+            // Attach event listeners to all new Add to Cart buttons
+            document.querySelectorAll('.addToCartBtn').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const productId = parseInt(e.currentTarget.dataset.id);
+                    handleAddToCart(productId);
+                });
+            });
+        }
+
+        function handleSearch(event) {
+            const searchInput = document.getElementById('searchInput');
+            const query = (event && event.target ? event.target.value : searchInput.value)
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .trim();
+
+            const filteredProducts = initialProducts.filter(product => {
+                const searchableText = [
+                    product.name,
+                    product.category,
+                    product.unit
+                ].join(' ')
+                    .toLowerCase()
+                    .normalize('NFD')
+                    .replace(/[\u0300-\u036f]/g, '');
+
+                return searchableText.includes(query);
+            });
+
+            renderProducts(filteredProducts);
+        }
+
+        // --- Cart Logic (Firestore) ---
+
+        function setupCartListener() {
+            if (!cartRef) {
+                console.error("Cart reference not established.");
+                return;
+            }
+
+            onSnapshot(cartRef, (docSnap) => {
+                if (docSnap.exists()) {
+                    const data = docSnap.data();
+                    cartState.items = data.items || {};
+                } else {
+                    setDoc(cartRef, { items: {} }, { merge: true }).catch(e => console.error("Error setting initial cart:", e));
+                    cartState.items = {};
+                }
+                calculateAndUpdateCartUI();
+            }, (error) => {
+                console.error("Error listening to cart changes:", error);
+            });
+        }
+
+        async function handleAddToCart(productId) {
+            const product = initialProducts.find(p => p.id === productId);
+            if (!product) return;
+
+            const actionContainer = document.getElementById(`product-action-${productId}`);
+            if (!actionContainer) return;
+
+            if (!cartRef) {
+                if (!window.RubySupermarketCart) {
+                    console.error("Cart storage is unavailable.");
+                    return;
+                }
+
+                window.RubySupermarketCart.addItem({
+                    id: `shop-${product.id}`,
+                    name: product.name,
+                    image: product.image,
+                    price: product.price,
+                    currency: 'USD'
+                });
+                cartState.items = Object.fromEntries(
+                    window.RubySupermarketCart.getItems()
+                        .filter(item => item.id.startsWith('shop-'))
+                        .map(item => [item.id, item])
+                );
+                calculateAndUpdateCartUI();
+                return;
+            }
+
+            const itemId = product.id.toString();
+            const currentQuantity = cartState.items[itemId] ? cartState.items[itemId].quantity : 0;
+            
+            // 1. Temporarily disable the button for immediate feedback
+            const currentButton = actionContainer.querySelector('.addToCartBtn');
+            if (currentButton) currentButton.disabled = true;
+
+            const newItem = {
+                id: product.id,
+                name: product.name,
+                price: product.price,
+                quantity: currentQuantity + 1,
+            };
+            const newCartItems = { ...cartState.items, [itemId]: newItem };
+
+            try {
+                // 2. Perform Firestore update
+                await updateDoc(cartRef, { items: newCartItems });
+                
+                // 3. Visual Feedback (Success Checkmark)
+                const successHTML = `
+                    <div id="success-indicator-${productId}" 
+                         class="p-2 bg-green-600 text-white rounded-full shadow-md flex items-center justify-center transition duration-200 transform animate-pulse-success">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                    </div>
+                `;
+                actionContainer.innerHTML = successHTML;
+
+                // 4. Revert after 1.5 seconds
+                setTimeout(() => {
+                    // Re-insert the original button HTML
+                    actionContainer.innerHTML = getAddButtonHtml(productId, product.name);
+                    
+                    // Re-attach the event listener to the newly inserted button
+                    const newButton = actionContainer.querySelector('.addToCartBtn');
+                    if (newButton) {
+                        newButton.addEventListener('click', (e) => {
+                            const id = parseInt(e.currentTarget.dataset.id);
+                            handleAddToCart(id);
+                        });
+                    }
+                }, 1500); 
+
+            } catch (error) {
+                console.error("Error adding item to cart:", error);
+                // Re-enable on error
+                if (currentButton) currentButton.disabled = false;
+            }
+        }
+
+        async function updateItemQuantity(itemId, change) {
+            if (!cartRef) {
+                if (!window.RubySupermarketCart || !cartState.items[itemId]) return;
+                window.RubySupermarketCart.updateQuantity(itemId, change);
+                cartState.items = Object.fromEntries(
+                    window.RubySupermarketCart.getItems()
+                        .filter(item => item.id.startsWith('shop-'))
+                        .map(item => [item.id, item])
+                );
+                calculateAndUpdateCartUI();
+                return;
+            }
+            if (!cartState.items[itemId]) return;
+
+            const item = cartState.items[itemId];
+            const newQuantity = item.quantity + change;
+            const newCartItems = { ...cartState.items };
+
+            if (newQuantity <= 0) {
+                // Remove item if quantity drops to 0 or below
+                delete newCartItems[itemId];
+            } else {
+                // Update quantity
+                newCartItems[itemId] = { ...item, quantity: newQuantity };
+            }
+            
+            try {
+                await updateDoc(cartRef, { items: newCartItems });
+            } catch (error) {
+                console.error("Error updating item quantity:", error);
+            }
+        }
+
+        // --- UI Update Logic ---
+
+        function calculateAndUpdateCartUI() {
+            let newTotal = 0;
+            let newCount = 0;
+            document.getElementById('desktopCheckoutStatus').classList.add('hidden');
+            document.getElementById('mobileCheckoutStatus').classList.add('hidden');
+            
+            // Convert items object back to an array for easier rendering
+            const itemsArray = Object.values(cartState.items);
+            
+            itemsArray.forEach(item => {
+                newTotal += item.price * item.quantity;
+                newCount += item.quantity;
+            });
+
+            cartState.total = newTotal;
+            cartState.count = newCount;
+            
+            // Update Totals
+            document.getElementById('cartTotal').textContent = `$${newTotal.toFixed(2)}`;
+            document.getElementById('modalCartTotal').textContent = `$${newTotal.toFixed(2)}`;
+            document.getElementById('mobileCartItemCount').textContent = newCount;
+
+            // Update Item Lists (Desktop and Mobile)
+            renderCartItems(itemsArray, 'cartItems');
+            renderCartItems(itemsArray, 'modalCartItems');
+
+            // Show/hide empty message
+            const emptyMsg = document.getElementById('emptyCartMessage');
+            if (emptyMsg) { // check if element exists on desktop view
+                emptyMsg.style.display = newCount > 0 ? 'none' : 'block';
+            }
+        }
+
+        function renderCartItems(itemsArray, containerId) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = ''; // Clear previous items
+
+            if (itemsArray.length === 0) {
+                if (containerId === 'cartItems') {
+                     container.innerHTML = '<p id="emptyCartMessage" class="text-sm text-gray-500 text-center py-4">Your cart is empty.</p>';
+                } else {
+                     container.innerHTML = '<p class="text-sm text-gray-500 text-center py-4">Your cart is empty.</p>';
+                }
+                return;
+            }
+
+            itemsArray.forEach(item => {
+                const itemElement = document.createElement('div');
+                itemElement.className = 'flex items-center justify-between border-b border-gray-100 pb-2 last:border-b-0';
+                itemElement.innerHTML = `
+                    <div class="flex-grow">
+                        <p class="font-medium text-gray-800 leading-tight">${item.name}</p>
+                        <p class="text-sm text-gray-500">$${item.price.toFixed(2)} ea</p>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <button class="quantity-btn text-gray-500 hover:text-red-600 transition" data-id="${item.id}" data-change="-1" aria-label="Decrease quantity">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"></path></svg>
+                        </button>
+                        <span class="font-bold text-gray-900 w-5 text-center">${item.quantity}</span>
+                        <button class="quantity-btn text-gray-500 hover:text-green-600 transition" data-id="${item.id}" data-change="1" aria-label="Increase quantity">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                        </button>
+                    </div>
+                `;
+                container.appendChild(itemElement);
+            });
+
+            // Attach listeners for quantity buttons
+            container.querySelectorAll('.quantity-btn').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const itemId = e.currentTarget.dataset.id;
+                    const change = parseInt(e.currentTarget.dataset.change);
+                    updateItemQuantity(itemId, change);
+                });
+            });
+        }
+
+    </script>
+    <script src="wishlist.js"></script>
+    <script src="cart.js"></script>
+
+</body>
+</html>

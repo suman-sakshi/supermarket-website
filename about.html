@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Ruby Supermarket</title>
+    <!-- Load Tailwind CSS from CDN -->
+          <link rel="stylesheet" href="/style.css" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom font import for better look */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f7f7; /* Light gray background */
+        }
+        /* Custom accent color for "Ruby" */
+        .text-ruby {
+            color: #d81b60; /* Deep pink/red */
+        }
+        .bg-ruby {
+            background-color: #d81b60;
+        }
+        .border-ruby {
+            border-color: #d81b60;
+        }
+    </style>
+</head>
+<body>
+    <section id="header">
+      <a href="index.html"
+        ><img
+          src="img/Gemini_Generated_Image_507py2507py2507p.png"
+          height="100"
+          class="logo"
+          alt=""
+      /></a>
+      <div>
+        <ul id="navbar">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a class="active" href="about.html" aria-current="page">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li>
+            <a href="cart.html" aria-label="Shopping cart">
+              <svg class="nav-cart-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 3h2l2.2 11h11.3L21 7H6" />
+                <circle cx="10" cy="20" r="1" />
+                <circle cx="18" cy="20" r="1" />
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <header class="bg-white shadow-md">
+        <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
+            <h1 class="text-3xl font-extrabold tracking-tight text-gray-900">
+                <span class="text-ruby">Ruby</span> Supermarket
+            </h1>
+            <p class="text-sm text-gray-500 mt-1">Your Local Choice for Freshness and Quality</p>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8">
+        <div class="lg:grid lg:grid-cols-3 lg:gap-12">
+            
+            <!-- About Us Content Section -->
+            <div class="lg:col-span-2 space-y-8 bg-white p-6 rounded-xl shadow-lg mb-8 lg:mb-0">
+                <h2 class="text-3xl font-bold text-gray-800 border-b-2 border-ruby pb-3">Our Story</h2>
+                
+                <div>
+                    <p class="mt-4 text-gray-600 leading-relaxed">
+                        Welcome to <strong class="text-ruby">Ruby Supermarket</strong>, your one-stop shop for quality groceries and fresh produce! Since our founding in <strong class="text-ruby">2010</strong>, we've been dedicated to serving the <strong class="text-ruby">Willow Creek</strong> community with a wide selection of products, exceptional customer service, and a commitment to freshness.
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-semibold text-gray-700 mb-3">Our Mission</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Our mission is simple: to provide a convenient and enjoyable shopping experience for every customer. We believe in offering a diverse range of high-quality products at competitive prices, all while fostering a friendly and welcoming atmosphere. We're proud to support local farmers and suppliers, bringing you the best of what our community has to offer.
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-semibold text-gray-700 mb-3">What We Offer</h3>
+                    <ul class="list-disc list-inside text-gray-600 space-y-2 ml-4">
+                        <li class="flex items-start">
+                            <span class="text-ruby mr-2">&#9733;</span>
+                            <div><strong class="font-medium">Fresh Produce:</strong> We're known for our vibrant, farm-fresh fruits and vegetables, delivered daily.</div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-ruby mr-2">&#9733;</span>
+                            <div><strong class="font-medium">Quality Groceries:</strong> From pantry staples to international delights, our shelves are stocked with everything you need.</div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-ruby mr-2">&#9733;</span>
+                            <div><strong class="font-medium">Meat and Seafood:</strong> Our butcher counter offers a great selection of high-quality, fresh cuts.</div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-ruby mr-2">&#9733;</span>
+                            <div><strong class="font-medium">Bakery:</strong> Enjoy our daily-baked bread, pastries, and treats, all made with care.</div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-ruby mr-2">&#9733;</span>
+                            <div><strong class="font-medium">Customer Service:</strong> Our friendly and knowledgeable team is always here to help you find what you're looking for.</div>
+                        </li>
+                    </ul>
+                </div>
+
+                <p class="text-gray-600 italic border-t pt-4">
+                    We are more than just a supermarket; we are a part of your community. Thank you for choosing Ruby Supermarket. We look forward to serving you!
+                </p>
+            </div>
+
+            <!-- Query Form Section -->
+            <div class="lg:col-span-1 bg-white p-6 rounded-xl shadow-lg h-fit sticky top-4">
+                <h2 class="text-2xl font-bold text-gray-800 border-b border-gray-200 pb-3 mb-6">Have a Question?</h2>
+                
+                <!-- Submission Message Box -->
+                <div id="submission-message" class="hidden p-4 mb-4 rounded-lg bg-green-100 border-green-400 text-green-700" role="alert">
+                    <p class="font-medium">Thank you!</p>
+                    <p>This site has no message service connected, so your query was not sent.</p>
+                </div>
+
+                <form id="queryForm" onsubmit="handleFormSubmit(event)" class="space-y-4">
+                    
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-gray-700">Name</label>
+                        <input type="text" id="name" name="name" required
+                               class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-ruby focus:border-ruby sm:text-sm">
+                    </div>
+
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+                        <input type="email" id="email" name="email" required
+                               class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-ruby focus:border-ruby sm:text-sm">
+                    </div>
+
+                    <div>
+                        <label for="subject" class="block text-sm font-medium text-gray-700">Subject</label>
+                        <input type="text" id="subject" name="subject" required
+                               class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-ruby focus:border-ruby sm:text-sm">
+                    </div>
+
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-gray-700">Message</label>
+                        <textarea id="message" name="message" rows="4" required
+                                  class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-ruby focus:border-ruby sm:text-sm"></textarea>
+                    </div>
+
+                    <div class="pt-2">
+                        <button type="submit"
+                                class="w-full inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-ruby hover:bg-pink-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-ruby transition duration-150 ease-in-out">
+                            Send Query
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <!-- End Query Form Section -->
+
+        </div>
+    </main>
+
+    <footer class="bg-gray-800 mt-10">
+        <div class="max-w-7xl mx-auto py-4 px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-gray-400 text-sm">&copy; 2025 Ruby Supermarket. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        /**
+         * Handles the form submission (simulated, as there is no backend).
+         * @param {Event} event The submit event.
+         */
+        function handleFormSubmit(event) {
+            // Prevent the default form submission behavior (which causes a page reload)
+            event.preventDefault();
+
+            const form = document.getElementById('queryForm');
+            const messageBox = document.getElementById('submission-message');
+
+            // 1. Simulate API call / processing time (optional)
+            // console.log("Form data collected:", new FormData(form));
+
+            // 2. Show success message
+            messageBox.classList.remove('hidden');
+            
+            // 3. Clear the form fields
+            form.reset();
+
+            // Optional: Hide the message after a few seconds
+            setTimeout(() => {
+                messageBox.classList.add('hidden');
+            }, 5000); 
+        }
+    </script>
+    <script src="cart.js"></script>
+</body>
+</html>

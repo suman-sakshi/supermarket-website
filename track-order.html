@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Track My Order - Ruby Supermarket</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <section id="header">
+      <a class="brand-link" href="index.html">
+        <img src="img/ruby-logo.svg" height="100" class="logo" alt="" />
+        <span>Ruby Supermarket</span>
+      </a>
+      <nav>
+        <ul id="navbar">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="contact.html">Help</a></li>
+          <li><a href="cart.html">Cart</a></li>
+        </ul>
+      </nav>
+    </section>
+
+    <main class="account-page">
+      <h1>Track My Order</h1>
+      <p>Look up orders saved to your Ruby Supermarket account.</p>
+      <section class="account-panel">
+        <p id="orderAuthStatus" class="account-status" role="status" aria-live="polite"></p>
+        <a id="orderSignInLink" class="account-action-link" href="account.html">Sign in to your account</a>
+        <form id="orderLookupForm" hidden>
+          <label for="orderId">Order number</label>
+          <input id="orderId" name="orderId" autocomplete="off" required />
+          <button class="normal" type="submit">Track Order</button>
+        </form>
+        <p id="orderLookupStatus" class="account-status" role="status" aria-live="polite"></p>
+        <section id="orderResult" class="order-result" aria-live="polite" hidden></section>
+        <p class="account-footnote">Order lookup uses your signed-in account. An order appears here after the connected checkout service saves it.</p>
+      </section>
+    </main>
+
+    <script type="module" src="track-order.js"></script>
+  </body>
+</html>

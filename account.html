@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign In - Ruby Supermarket</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <section id="header">
+      <a class="brand-link" href="index.html">
+        <img src="img/ruby-logo.svg" height="100" class="logo" alt="" />
+        <span>Ruby Supermarket</span>
+      </a>
+      <nav>
+        <ul id="navbar">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="contact.html">Help</a></li>
+          <li><a href="cart.html">Cart</a></li>
+        </ul>
+      </nav>
+    </section>
+
+    <main class="account-page">
+      <h1 id="accountTitle">Sign In</h1>
+      <p>Sign in to your Ruby Supermarket account to view your orders.</p>
+      <section class="account-panel">
+        <p id="accountStatus" class="account-status" role="status" aria-live="polite"></p>
+        <form id="accountForm">
+          <label for="accountEmail">Email address</label>
+          <input id="accountEmail" name="email" type="email" autocomplete="email" required />
+          <label for="accountPassword">Password</label>
+          <input id="accountPassword" name="password" type="password" autocomplete="current-password" minlength="6" required />
+          <button id="accountSubmit" class="normal" type="submit">Sign In</button>
+        </form>
+        <button id="accountModeToggle" class="account-link-button" type="button">Create an account</button>
+        <div id="accountSession" hidden>
+          <a class="account-action-link" href="track-order.html">Track My Order</a>
+          <button id="accountSignOut" class="normal" type="button">Sign Out</button>
+        </div>
+        <p class="account-footnote">Passwords are handled by Firebase Authentication and are not saved by this site.</p>
+      </section>
+    </main>
+
+    <script type="module" src="account.js"></script>
+  </body>
+</html>

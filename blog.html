@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruby Supermarket - Quality Groceries & Fresh Produce</title>
+    <!-- Load Tailwind CSS -->
+     <link rel="stylesheet" href="/style.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Use Inter font family -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F7F7F7; /* Light Gray Background */
+        }
+        /* Custom color for Ruby theme */
+        .bg-ruby {
+            background-color: #8C0E31; /* Deep Crimson */
+        }
+        .text-ruby {
+            color: #8C0E31;
+        }
+        .border-ruby {
+            border-color: #8C0E31;
+        }
+        .bg-fresh {
+            background-color: #38A169; /* Emerald Green Accent */
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+       <section id="header">
+      <a href="index.html"
+        ><img
+          src="img/Gemini_Generated_Image_507py2507py2507p.png"
+          height="100"
+          class="logo"
+          alt=""
+      /></a>
+      <div>
+        <ul id="navbar">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a class="active" href="blog.html" aria-current="page">Blog</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li>
+            <a href="cart.html" aria-label="Shopping cart">
+              <svg class="nav-cart-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 3h2l2.2 11h11.3L21 7H6" />
+                <circle cx="10" cy="20" r="1" />
+                <circle cx="18" cy="20" r="1" />
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- The Navigation Header was removed as requested -->
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="bg-ruby text-white py-16 md:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight mb-4">
+                    Ruby Supermarket
+                </h1>
+                <p class="text-lg sm:text-xl mb-8 opacity-90 max-w-2xl mx-auto">
+                    Freshness, Quality, and Value delivered daily. Find everything you need under one roof at Ruby.
+                </p>
+                <!-- This button now serves as the primary call to action -->
+                <button type="button" onclick="openModal()" class="bg-fresh hover:bg-green-700 text-white font-semibold py-3 px-8 rounded-xl shadow-lg transform transition duration-300 hover:scale-105">
+                    Explore Weekly Deals & Contact Us
+                </button>
+            </div>
+        </section>
+
+        <!-- Featured Products Section -->
+        <section id="featured" class="py-16 md:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-bold text-center mb-12 text-ruby">Our Fresh Picks & Bestsellers</h2>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    
+                    <!-- Product Card 1: Fresh Produce -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100 hover:shadow-xl transition duration-300">
+                        <img src="https://placehold.co/600x400/38A169/ffffff?text=Fresh+Produce" onerror="this.onerror=null;this.src='https://placehold.co/600x400/38A169/ffffff?text=Fresh+Produce';" alt="Fresh Produce" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="font-semibold text-xl mb-2 text-fresh">Farm-Fresh Vegetables</h3>
+                            <p class="text-gray-600 text-sm mb-4">Sourced daily from local farms. Crisp, organic, and full of flavor.</p>
+                            <span class="text-2xl font-bold text-ruby">20% Off</span>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 2: Bakery -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100 hover:shadow-xl transition duration-300">
+                        <img src="https://placehold.co/600x400/F5A623/ffffff?text=Artisan+Bread" onerror="this.onerror=null;this.src='https://placehold.co/600x400/F5A623/ffffff?text=Artisan+Bread';" alt="Artisan Bread" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="font-semibold text-xl mb-2">Artisan Bakery</h3>
+                            <p class="text-gray-600 text-sm mb-4">Freshly baked breads, pastries, and cakes every morning.</p>
+                            <span class="text-2xl font-bold text-ruby">$3.99/Loaf</span>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 3: Imported Delights -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100 hover:shadow-xl transition duration-300">
+                        <img src="https://placehold.co/600x400/0E488C/ffffff?text=Gourmet+Cheese" onerror="this.onerror=null;this.src='https://placehold.co/600x400/0E488C/ffffff?text=Gourmet+Cheese';" alt="Gourmet Cheese" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="font-semibold text-xl mb-2">Global Gourmet Corner</h3>
+                            <p class="text-gray-600 text-sm mb-4">Exclusive selection of imported cheeses, oils, and spices.</p>
+                            <span class="text-2xl font-bold text-ruby">New Arrival</span>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 4: Home Essentials -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100 hover:shadow-xl transition duration-300">
+                        <img src="https://placehold.co/600x400/8C0E31/ffffff?text=Home+Goods" onerror="this.onerror=null;this.src='https://placehold.co/600x400/8C0E31/ffffff?text=Home+Goods';" alt="Home Goods" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="font-semibold text-xl mb-2">Household & Cleaning</h3>
+                            <p class="text-gray-600 text-sm mb-4">All your essential cleaning and household items in bulk and singles.</p>
+                            <span class="text-2xl font-bold text-ruby">Stock Up Now</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section id="about" class="bg-white py-16 md:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="lg:grid lg:grid-cols-2 lg:gap-12 items-center">
+                    <div>
+                        <h2 class="text-3xl font-bold mb-4 text-ruby">Our Mission: Quality First</h2>
+                        <p class="mb-6 text-gray-700 leading-relaxed">
+                            Ruby Supermarket is dedicated to serving our community with the freshest, highest-quality groceries. We believe that feeding your family should be easy, affordable, and enjoyable. That's why we meticulously select our inventory, ensuring every product on our shelves meets our rigorous quality standards.
+                        </p>
+                        <p class="text-gray-700 leading-relaxed">
+                            From our fresh dairy section to our wide range of dry goods and specialty items, we are committed to providing value without compromise. When you shop at Ruby, you're choosing a store that cares about your health, your budget, and our local producers.
+                        </p>
+                    </div>
+                    <div class="mt-10 lg:mt-0">
+                        <!-- Placeholder for a store image or graphic -->
+                        <img src="https://placehold.co/600x400/8C0E31/ffffff?text=Community+Grocery" onerror="this.onerror=null;this.src='https://placehold.co/600x400/8C0E31/ffffff?text=Community+Grocery';" alt="Our Mission" class="w-full h-auto rounded-xl shadow-2xl">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Store Info & Location Section -->
+        <section id="location" class="py-16 bg-fuchsia-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl font-bold mb-8 text-ruby">Visit Us Today</h2>
+                <div class="max-w-4xl mx-auto bg-white p-8 rounded-xl shadow-2xl border-t-4 border-fresh">
+                    <div class="flex flex-col md:flex-row justify-around items-center">
+                        <div class="mb-6 md:mb-0">
+                            <h3 class="text-xl font-semibold text-gray-700 mb-2">📍 Our Location</h3>
+                            <p class="text-lg text-gray-800 font-medium">Bhoomivathukkal Road, Valayam</p>
+                            <p class="text-gray-600">Kozhikode, Kerala, India</p>
+                        </div>
+                        <div class="h-10 w-px bg-gray-300 hidden md:block"></div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-gray-700 mb-2">🕒 Store Hours</h3>
+                            <p class="text-lg text-gray-800 font-medium">Monday - Sunday</p>
+                            <p class="text-fresh text-2xl font-extrabold">9:00 AM - 8:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="mb-4 text-xl font-semibold text-ruby">Ruby Supermarket</p>
+            <p class="text-sm text-gray-400">&copy; 2024 Ruby Supermarket. All rights reserved. | Quality Groceries. Great Value.</p>
+        </div>
+    </footer>
+
+
+    <!-- Contact Modal (Hidden by Default) -->
+    <div id="contactModal" class="fixed inset-0 bg-gray-900 bg-opacity-75 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-xl shadow-2xl p-6 w-full max-w-md transform transition-all">
+            <!-- Modal Header -->
+            <div class="flex justify-between items-center border-b pb-3 mb-4">
+                <h3 class="text-2xl font-bold text-ruby">Inquire About Deals</h3>
+                <button type="button" onclick="closeModal()" aria-label="Close deals form" class="text-gray-400 hover:text-gray-600">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <!-- Modal Body (Simple Form) -->
+            <p class="text-gray-600 mb-4">Request our weekly flyer. This site does not have email delivery configured yet.</p>
+            
+            <form id="dealInquiryForm">
+                <div class="mb-4">
+                    <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Your Name</label>
+                    <input type="text" id="name" name="name" required
+                           class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-ruby focus:border-ruby">
+                </div>
+                <div class="mb-6">
+                    <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                    <input type="email" id="email" name="email" required
+                           class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-ruby focus:border-ruby">
+                </div>
+                
+                <button type="submit" class="w-full bg-ruby hover:bg-red-900 text-white font-semibold py-2 rounded-xl transition duration-150">
+                    Send Me The Deals!
+                </button>
+            </form>
+
+            <div id="modalMessage" class="mt-4 p-3 bg-fresh text-white rounded-lg hidden" role="status" aria-live="polite">
+                Thanks. This site has no message service connected, so your request was not sent.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById('contactModal');
+        const inquiryForm = document.getElementById('dealInquiryForm');
+        const modalMessage = document.getElementById('modalMessage');
+        // Removed references to mobileMenuButton and mobileMenu
+        // const mobileMenuButton = document.getElementById('mobileMenuButton');
+        // const mobileMenu = document.getElementById('mobileMenu');
+
+        // Function to open the modal
+        function openModal() {
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            // Reset form visibility on open
+            inquiryForm.classList.remove('hidden');
+            modalMessage.classList.add('hidden');
+        }
+
+        // Function to close the modal
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+        
+        // Handle form submission
+        inquiryForm.addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent default form submission
+            
+            // In a real application, you would send this data to a server here.
+            // For this example, we'll just show a success message.
+            
+            inquiryForm.classList.add('hidden');
+            modalMessage.classList.remove('hidden');
+            
+            // Automatically close modal after 3 seconds
+            setTimeout(closeModal, 3000);
+
+            // Clear the form fields for next time
+            inquiryForm.reset();
+        });
+
+        // The following code for the mobile menu was removed:
+        /*
+        // Toggle mobile menu
+        mobileMenuButton.addEventListener('click', function() {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when a link is clicked
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+        */
+
+        // Close modal if user clicks outside of it (optional)
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+    </script>
+    <script src="cart.js"></script>
+</body>
+</html>
